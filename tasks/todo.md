@@ -225,3 +225,48 @@ Full site reviewed in browser (desktop + mobile, all pages) + Lighthouse audit (
 - [x] AI imagery via Higgsfield Nano Banana Pro (user's unlimited plan): 3 exteriors + bedroom/living room/kitchen, compressed to ~300-680KB JPEGs in public/
 - [x] Our Homes photo gallery; location cards site-wide got photo headers
 - [x] Deployed both rounds to Vercel production
+
+---
+
+## Round 3 (2026-12-04): Design review from Jim — approved, Phase 1 done
+
+Source: Jim's 4-part design review. Fact-checked against the code and knowledge-base.md first.
+
+**Corrections to the review**
+- Hero image is 1024×1024 (not 384×384) — still too small/square for a 1440-wide hero, so the fix stands.
+- Card/gallery images are already 1600×893; "475×265" is the *rendered* size. No change needed there.
+
+**Will NOT do (conflicts with owner facts)**
+- FARR / NARR badges — knowledge base says NOT FARR-certified, do not advertise.
+- "Starting at $X/wk" on cards — owner rule: never quote prices.
+- Discharge-note upload on referral form — PHI over a web form → GHL is a HIPAA / 42 CFR Part 2 risk. (Urgency selector is fine.)
+
+### Phase 1 — Highest-impact fixes
+- [x] New hero image: `public/hero-home.jpg` (Nano Banana Pro 2K via Higgsfield web, Unlimited toggle on; 1400×1738, 1.1MB). Old hero-bg.jpg kept — still used by LocalBusiness schema
+- [x] Hero → editorial split layout (copy + CTAs on olive/sand left, framed photo right); stacks on mobile
+- [x] Mobile fold: photo hidden <640px, chips end at 670px vs bar at 747px (375×812)
+- [x] InfoCardsGrid: cards stretch to equal height (`h-full flex flex-col`)
+- [x] LocationCards: uniform button labels ("View Home" / "Refer Here"), pinned to card bottom
+
+### Phase 2 — Refinement
+- [ ] One radius system: cards 12px, buttons 8px, subtle warm 1px border (tailwind + Button/InfoCards/LocationCards)
+- [ ] Header: tree emblem + text wordmark, drop "Home" nav link, height 80px, backdrop blur on scroll
+- [ ] Replace faded logo stamp above "How Placement Works" / "Admissions Process" with small tracked eyebrow label
+- [ ] h2: weight 600, tracking -0.025em, line-height 1.12
+- [ ] What We Offer → 2×2 grid with line icons; Who We Help → tabbed selector (Treatment Centers / Hospitals & ERs / Case Managers / Families) using only facts we have (same-day by 8 PM, private pay, transport, direct line)
+- [ ] CalloutBanner: swap corner circles for a subtle botanical line motif
+
+### Phase 3 — Motion & UX
+- [ ] Card hover lift + image zoom (200–300ms ease), FAQ smooth height/chevron, 12px fade-up reveals
+- [ ] /our-homes: click-to-expand lightbox with room labels
+- [ ] Location card tags from facts we have: "Same-Day Placement", "MAT-Friendly", "6-Month Program" (+ Men's/Women's once David confirms)
+- [ ] /for-referrers: role-tile icons + check state, progress bar, reassurance line ("~1 hr response · Confidential"), urgency select (Same-day by 8 PM / Upcoming discharge)
+
+### Phase 4 — Trust (blocked on David)
+- [ ] Testimonials: TestimonialCarousel is ready — needs 2–3 real quotes with consent
+- [ ] Men's vs Women's per location — which home is which?
+
+### Verify
+- [ ] `tsc` + `next build` clean, desktop + 390px mobile screenshots, Lighthouse still 100 a11y/SEO
+
+**Phase 1 review**: HeroSection rewritten (split layout, sand bg, offset terra frame, no dark overlay). InfoCardsGrid + LocationCards wrappers get h-full → all cards in a row match (253/202/544px); location buttons all one line at the same position. tsc + next build clean.

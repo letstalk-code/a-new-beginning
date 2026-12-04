@@ -27,7 +27,7 @@ export default function LocationCards({
 
         <div className="grid md:grid-cols-3 gap-8">
           {LOCATIONS.map((location, index) => (
-            <AnimatedSection key={location.slug} delay={index * 0.1}>
+            <AnimatedSection key={location.slug} delay={index * 0.1} className="h-full">
               <div className="group bg-sand-100 h-full flex flex-col overflow-hidden hover:shadow-xl transition-all duration-300">
                 {/* Location photo */}
                 <div className="relative h-44 overflow-hidden">
@@ -66,14 +66,15 @@ export default function LocationCards({
                         href={`/locations/${location.slug}`}
                         variant="outline"
                         size="sm"
-                        className="flex-1 text-xs"
+                        className="flex-1 text-xs whitespace-nowrap"
+                        aria-label={`View our ${location.name} home`}
                       >
-                        About {location.name}
+                        View Home
                       </Button>
                       <Button
                         href="/for-referrers"
                         size="sm"
-                        className="flex-1 text-xs"
+                        className="flex-1 text-xs whitespace-nowrap"
                         aria-label={`Refer a client to our ${location.name} home`}
                       >
                         Refer Here

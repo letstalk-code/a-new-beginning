@@ -40,8 +40,8 @@ export default function InfoCardsGrid({
 
         <div className={`grid ${gridCols[columns]} gap-8`}>
           {cards.map((card, index) => (
-            <AnimatedSection key={card.title} delay={index * 0.08}>
-              <div className="group bg-white p-8 border border-gray-100 hover:border-terra-500/30 hover:shadow-lg transition-all duration-300">
+            <AnimatedSection key={card.title} delay={index * 0.08} className="h-full">
+              <div className="group h-full flex flex-col bg-white p-8 border border-gray-100 hover:border-terra-500/30 hover:shadow-lg transition-all duration-300">
                 {/* Accent line */}
                 <div className="w-12 h-1 bg-terra-500 mb-6 group-hover:w-16 transition-all duration-300" />
 
