@@ -7,7 +7,6 @@ export const EMAIL = 'info@anewbeginningsoberliving.com'
 export const EMAIL_LINK = 'mailto:info@anewbeginningsoberliving.com'
 
 export const NAV_LINKS = [
-  { label: 'Home', href: '/' },
   { label: 'For Referrers', href: '/for-referrers' },
   { label: 'Admissions', href: '/admissions' },
   { label: 'Our Homes', href: '/our-homes' },
@@ -76,18 +75,22 @@ export const PROCESS_STEPS = [
 export const WHAT_WE_OFFER = [
   {
     title: 'Structured Environment',
+    icon: 'calendar',
     description: 'Daily schedules, house meetings, and accountability measures that support lasting recovery.',
   },
   {
     title: 'Recovery Support',
+    icon: 'users',
     description: 'Daily meetings, connection to local AA/NA, and referrals to trusted IOP/PHP partners when residents need clinical care.',
   },
   {
     title: 'Life Skills Development',
+    icon: 'briefcase',
     description: 'Employment assistance, financial literacy workshops, and independent living preparation.',
   },
   {
     title: 'Safe Community',
+    icon: 'shield',
     description: 'Drug-free living with regular testing, house managers on-site, and 24/7 support available.',
   },
 ]
@@ -96,18 +99,38 @@ export const WHO_WE_HELP = [
   {
     title: 'Treatment Centers',
     description: 'Seamless step-down placement for clients completing residential treatment.',
+    points: [
+      'Same-day placement when the client can arrive by 8 PM',
+      'Transportation from detox provided if needed',
+      'MAT-friendly: Suboxone and Naltrexone accepted',
+    ],
   },
   {
     title: 'Hospitals & ERs',
     description: 'Safe discharge options for patients needing recovery housing.',
+    points: [
+      'Same-day placement when the patient can arrive by 8 PM',
+      'We can pick up patients who have no ride',
+      'Our phone line is answered 24/7',
+    ],
   },
   {
     title: 'Case Managers',
     description: 'Reliable housing partner for your clients in recovery.',
+    points: [
+      'Response within 1 hour during business hours',
+      'Private pay; utilities and drug testing included',
+      'Direct line to our admissions team, answered 24/7',
+    ],
   },
   {
     title: 'Families',
     description: 'Peace of mind knowing your loved one is in a supportive environment.',
+    points: [
+      'Drug-free homes with regular testing',
+      'Daily structure, house meetings, and accountability',
+      'Call anytime to talk through next steps',
+    ],
   },
 ]
 

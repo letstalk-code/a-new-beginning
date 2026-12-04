@@ -21,25 +21,33 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white shadow-md' : 'bg-white/95'
+        scrolled ? 'bg-white/80 backdrop-blur-md shadow-sm border-b border-sand-200/60' : 'bg-white/95'
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 lg:h-24">
+        <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link href="/" className="flex-shrink-0">
+          <Link href="/" className="flex-shrink-0 flex items-center gap-3" aria-label="A New Beginning Sober Living — home">
             <Image
               src="/logo.png"
-              alt="A New Beginning Sober Living"
-              width={80}
-              height={80}
-              className="h-16 lg:h-20 w-auto"
+              alt=""
+              width={56}
+              height={56}
+              className="h-12 w-12 lg:h-14 lg:w-14"
               priority
             />
+            <span className="flex flex-col leading-none">
+              <span className="font-heading text-lg lg:text-xl font-semibold tracking-tight text-forest-900">
+                A New Beginning
+              </span>
+              <span className="mt-1 text-[10px] lg:text-[11px] font-semibold uppercase tracking-[0.25em] text-terra-700">
+                Sober Living
+              </span>
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-10">
+          <div className="hidden lg:flex items-center gap-8">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}

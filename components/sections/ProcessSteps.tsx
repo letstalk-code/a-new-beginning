@@ -1,32 +1,24 @@
 'use client'
 
-import Image from 'next/image'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import { PROCESS_STEPS } from '@/lib/constants'
 
 interface ProcessStepsProps {
+  eyebrow?: string
   title?: string
   subtitle?: string
 }
 
 export default function ProcessSteps({
+  eyebrow = 'Three Simple Steps',
   title = 'How Placement Works',
   subtitle = 'We make the referral process simple and fast so your clients can get the help they need.',
 }: ProcessStepsProps) {
   return (
     <section className="section-padding bg-white">
       <div className="container-custom">
-        {/* Section header with logo accent */}
         <AnimatedSection className="text-center mb-16">
-          <div className="flex justify-center mb-6">
-            <Image
-              src="/logo.png"
-              alt=""
-              width={60}
-              height={60}
-              className="opacity-60"
-            />
-          </div>
+          <span className="eyebrow">{eyebrow}</span>
           <h2 className="section-title">{title}</h2>
           <p className="section-subtitle">{subtitle}</p>
         </AnimatedSection>

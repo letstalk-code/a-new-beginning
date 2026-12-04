@@ -44,8 +44,8 @@ export default function HeroSection() {
           {/* Photo */}
           <div className="relative hidden sm:block aspect-[4/3] lg:aspect-[4/5] w-full max-w-xl mx-auto lg:max-w-none">
             {/* Offset frame */}
-            <div className="absolute inset-0 translate-x-3 translate-y-3 lg:translate-x-4 lg:translate-y-4 border border-terra-500/40" aria-hidden="true" />
-            <div className="relative h-full w-full overflow-hidden shadow-xl">
+            <div className="absolute inset-0 translate-x-3 translate-y-3 lg:translate-x-4 lg:translate-y-4 rounded-xl border border-terra-500/40" aria-hidden="true" />
+            <div className="relative h-full w-full overflow-hidden rounded-xl shadow-xl">
               <Image
                 src="/hero-home.jpg"
                 alt="Front porch of a sober living home in a quiet Tampa Bay neighborhood"

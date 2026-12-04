@@ -68,6 +68,7 @@ export default function AdmissionsPage() {
       </section>
 
       <ProcessSteps
+        eyebrow="Getting Started"
         title="Admissions Process"
         subtitle="From first contact to move-in, we make the process as smooth as possible."
       />

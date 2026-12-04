@@ -28,7 +28,7 @@ export default function LocationCards({
         <div className="grid md:grid-cols-3 gap-8">
           {LOCATIONS.map((location, index) => (
             <AnimatedSection key={location.slug} delay={index * 0.1} className="h-full">
-              <div className="group bg-sand-100 h-full flex flex-col overflow-hidden hover:shadow-xl transition-all duration-300">
+              <div className="group bg-sand-100 h-full flex flex-col overflow-hidden rounded-xl border border-sand-200/70 hover:shadow-xl transition-all duration-300">
                 {/* Location photo */}
                 <div className="relative h-44 overflow-hidden">
                   <Image

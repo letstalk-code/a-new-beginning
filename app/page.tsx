@@ -6,7 +6,8 @@ import TrustBand from '@/components/sections/TrustBand'
 import LocationCards from '@/components/sections/LocationCards'
 import FAQAccordion from '@/components/sections/FAQAccordion'
 import CalloutBanner from '@/components/sections/CalloutBanner'
-import { WHAT_WE_OFFER, WHO_WE_HELP, FAQS } from '@/lib/constants'
+import WhoWeHelpTabs from '@/components/sections/WhoWeHelpTabs'
+import { WHAT_WE_OFFER, FAQS } from '@/lib/constants'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -41,6 +42,7 @@ export default function HomePage() {
         title="What We Offer"
         subtitle="Our sober living homes provide everything residents need to build a strong foundation in recovery."
         cards={WHAT_WE_OFFER}
+        columns={2}
         background="sand"
       />
 
@@ -49,12 +51,7 @@ export default function HomePage() {
         subtitle="Safe, structured sober living homes throughout Tampa Bay."
       />
 
-      <InfoCardsGrid
-        title="Who We Help"
-        subtitle="We partner with professionals and families to provide quality recovery housing."
-        cards={WHO_WE_HELP}
-        background="white"
-      />
+      <WhoWeHelpTabs />
 
       <TrustBand />
 

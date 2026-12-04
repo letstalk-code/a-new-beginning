@@ -228,7 +228,7 @@ Full site reviewed in browser (desktop + mobile, all pages) + Lighthouse audit (
 
 ---
 
-## Round 3 (2026-12-04): Design review from Jim — approved, Phase 1 done
+## Round 3 (2026-12-04): Design review from Jim — approved, Phases 1–2 done
 
 Source: Jim's 4-part design review. Fact-checked against the code and knowledge-base.md first.
 
@@ -249,12 +249,12 @@ Source: Jim's 4-part design review. Fact-checked against the code and knowledge-
 - [x] LocationCards: uniform button labels ("View Home" / "Refer Here"), pinned to card bottom
 
 ### Phase 2 — Refinement
-- [ ] One radius system: cards 12px, buttons 8px, subtle warm 1px border (tailwind + Button/InfoCards/LocationCards)
-- [ ] Header: tree emblem + text wordmark, drop "Home" nav link, height 80px, backdrop blur on scroll
-- [ ] Replace faded logo stamp above "How Placement Works" / "Admissions Process" with small tracked eyebrow label
-- [ ] h2: weight 600, tracking -0.025em, line-height 1.12
-- [ ] What We Offer → 2×2 grid with line icons; Who We Help → tabbed selector (Treatment Centers / Hospitals & ERs / Case Managers / Families) using only facts we have (same-day by 8 PM, private pay, transport, direct line)
-- [ ] CalloutBanner: swap corner circles for a subtle botanical line motif
+- [x] One radius system: cards 12px, buttons 8px, subtle warm 1px border (tailwind + Button/InfoCards/LocationCards)
+- [x] Header: tree emblem + text wordmark, drop "Home" nav link, height 80px, backdrop blur on scroll
+- [x] Replace faded logo stamp above "How Placement Works" / "Admissions Process" with small tracked eyebrow label
+- [x] h2: weight 600, tracking -0.025em, line-height 1.12
+- [x] What We Offer → 2×2 grid with line icons; Who We Help → tabbed selector (Treatment Centers / Hospitals & ERs / Case Managers / Families) using only facts we have (same-day by 8 PM, private pay, transport, direct line)
+- [x] CalloutBanner: swap corner circles for a subtle botanical line motif
 
 ### Phase 3 — Motion & UX
 - [ ] Card hover lift + image zoom (200–300ms ease), FAQ smooth height/chevron, 12px fade-up reveals
@@ -270,3 +270,5 @@ Source: Jim's 4-part design review. Fact-checked against the code and knowledge-
 - [ ] `tsc` + `next build` clean, desktop + 390px mobile screenshots, Lighthouse still 100 a11y/SEO
 
 **Phase 1 review**: HeroSection rewritten (split layout, sand bg, offset terra frame, no dark overlay). InfoCardsGrid + LocationCards wrappers get h-full → all cards in a row match (253/202/544px); location buttons all one line at the same position. tsc + next build clean.
+
+**Phase 2 review**: Buttons `rounded-lg` (8px); InfoCards, LocationCards, hero photo `rounded-xl` (12px) with `border-sand-200/70`. Header: logo emblem + Sora "A New Beginning / SOBER LIVING" wordmark, fixed 80px, "Home" removed from top nav (footer keeps it), `bg-white/80 backdrop-blur-md` once scrolled. `.eyebrow` class replaces the logo stamp in ProcessSteps (home "Three Simple Steps", admissions "Getting Started"). `.section-title` → 600 / -0.025em / `!leading-[1.12]` (the `!` is needed — `lg:text-5xl` otherwise resets line-height to 1). What We Offer → 2×2 with new `LineIcon` line icons (icon key in constants). Who We Help → new `WhoWeHelpTabs` (ARIA tabs, arrow keys) with KB-only facts. CalloutBanner → white/15 leafy branch SVG in two corners. Verified 1440 + 375 (no horizontal overflow); tsc + next build clean.

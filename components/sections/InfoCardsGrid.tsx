@@ -1,10 +1,12 @@
 'use client'
 
 import AnimatedSection from '@/components/ui/AnimatedSection'
+import LineIcon from '@/components/ui/LineIcon'
 
 interface InfoCard {
   title: string
   description: string
+  icon?: string
 }
 
 interface InfoCardsGridProps {
@@ -23,7 +25,7 @@ export default function InfoCardsGrid({
   background = 'sand',
 }: InfoCardsGridProps) {
   const gridCols = {
-    2: 'md:grid-cols-2',
+    2: 'md:grid-cols-2 max-w-5xl mx-auto',
     3: 'md:grid-cols-3',
     4: 'md:grid-cols-2 lg:grid-cols-4',
   }
@@ -41,9 +43,15 @@ export default function InfoCardsGrid({
         <div className={`grid ${gridCols[columns]} gap-8`}>
           {cards.map((card, index) => (
             <AnimatedSection key={card.title} delay={index * 0.08} className="h-full">
-              <div className="group h-full flex flex-col bg-white p-8 border border-gray-100 hover:border-terra-500/30 hover:shadow-lg transition-all duration-300">
-                {/* Accent line */}
-                <div className="w-12 h-1 bg-terra-500 mb-6 group-hover:w-16 transition-all duration-300" />
+              <div className="group h-full flex flex-col bg-white p-8 rounded-xl border border-sand-200/70 hover:border-terra-500/40 hover:shadow-lg transition-all duration-300">
+                {card.icon ? (
+                  <div className="w-12 h-12 mb-6 rounded-lg bg-terra-500/10 text-terra-700 flex items-center justify-center">
+                    <LineIcon name={card.icon} />
+                  </div>
+                ) : (
+                  /* Accent line */
+                  <div className="w-12 h-1 bg-terra-500 mb-6 group-hover:w-16 transition-all duration-300" />
+                )}
 
                 <h3 className="font-heading text-lg font-semibold text-forest-900 mb-3">
                   {card.title}

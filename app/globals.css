@@ -40,13 +40,18 @@ section {
     @apply py-20 lg:py-28;
   }
 
-  /* Interior page hero: clears the fixed header (h-20 / lg:h-24) */
+  /* Interior page hero: clears the fixed header (h-20) */
   .page-hero {
     @apply pt-32 pb-16 lg:pt-44 lg:pb-24;
   }
 
   .section-title {
-    @apply font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-forest-900 mb-6;
+    @apply font-heading text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.025em] !leading-[1.12] text-forest-900 mb-6;
+  }
+
+  /* Small tracked label above a section title */
+  .eyebrow {
+    @apply block text-xs font-semibold uppercase tracking-[0.2em] text-terra-700 mb-4;
   }
 
   .section-subtitle {
