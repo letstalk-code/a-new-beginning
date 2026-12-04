@@ -228,7 +228,7 @@ Full site reviewed in browser (desktop + mobile, all pages) + Lighthouse audit (
 
 ---
 
-## Round 3 (2026-12-04): Design review from Jim — approved, Phases 1–2 done
+## Round 3 (2026-12-04): Design review from Jim — approved, Phases 1–3 done
 
 Source: Jim's 4-part design review. Fact-checked against the code and knowledge-base.md first.
 
@@ -257,10 +257,10 @@ Source: Jim's 4-part design review. Fact-checked against the code and knowledge-
 - [x] CalloutBanner: swap corner circles for a subtle botanical line motif
 
 ### Phase 3 — Motion & UX
-- [ ] Card hover lift + image zoom (200–300ms ease), FAQ smooth height/chevron, 12px fade-up reveals
-- [ ] /our-homes: click-to-expand lightbox with room labels
-- [ ] Location card tags from facts we have: "Same-Day Placement", "MAT-Friendly", "6-Month Program" (+ Men's/Women's once David confirms)
-- [ ] /for-referrers: role-tile icons + check state, progress bar, reassurance line ("~1 hr response · Confidential"), urgency select (Same-day by 8 PM / Upcoming discharge)
+- [x] Card hover lift + image zoom (200–300ms ease), FAQ smooth height/chevron, 12px fade-up reveals
+- [x] /our-homes: click-to-expand lightbox with room labels
+- [x] Location card tags from facts we have: "Same-Day Placement", "MAT-Friendly", "6-Month Program" (+ Men's/Women's once David confirms)
+- [x] /for-referrers: role-tile icons + check state, progress bar, reassurance line ("~1 hr response · Confidential"), urgency select (Same-day by 8 PM / Upcoming discharge)
 
 ### Phase 4 — Trust (blocked on David)
 - [ ] Testimonials: TestimonialCarousel is ready — needs 2–3 real quotes with consent
@@ -274,3 +274,6 @@ Source: Jim's 4-part design review. Fact-checked against the code and knowledge-
 **Phase 2 review**: Buttons `rounded-lg` (8px); InfoCards, LocationCards, hero photo `rounded-xl` (12px) with `border-sand-200/70`. Header: logo emblem + Sora "A New Beginning / SOBER LIVING" wordmark, fixed 80px, "Home" removed from top nav (footer keeps it), `bg-white/80 backdrop-blur-md` once scrolled. `.eyebrow` class replaces the logo stamp in ProcessSteps (home "Three Simple Steps", admissions "Getting Started"). `.section-title` → 600 / -0.025em / `!leading-[1.12]` (the `!` is needed — `lg:text-5xl` otherwise resets line-height to 1). What We Offer → 2×2 with new `LineIcon` line icons (icon key in constants). Who We Help → new `WhoWeHelpTabs` (ARIA tabs, arrow keys) with KB-only facts. CalloutBanner → white/15 leafy branch SVG in two corners. Verified 1440 + 375 (no horizontal overflow); tsc + next build clean.
 
 **Copy pass (2026-12-04)**: Removed every em dash from visible copy, page titles, schema names, and aria-labels (23 spots), replaced with periods, commas, colons, or "·". Only the server-side console.error keeps one. Built HTML scanned: 0 dashes.
+
+**Phase 3 review**: Reveals now 12px (AnimatedSection). Cards (InfoCards, LocationCards, Card hover) lift 4px on hover, 300ms ease-out, `motion-safe:` so reduced-motion users get no movement; location photo zoom 500ms → 300ms. FAQ items: rounded bordered cards, focus ring, 250ms height ease, chevron rotates. /our-homes: new `HomeGallery` (native `<dialog>`: Esc, backdrop click, ←/→ keys, focus on close, room label + "2 / 3"). Location cards: `PROGRAM_TAGS` (Same-Day Placement / MAT-Friendly / 6-Month Program). Referral wizard: role tiles with icons + check badge + `aria-pressed`, progress bar ("Step X of 3"), reassurance line, urgency options relabeled (values unchanged so GHL tags stay `timeframe-immediate` etc.), visible error + phone fallback when a submit fails.
+**Bug fixed along the way**: the wizard sent `city` but /api/lead reads `preferredLocation`, so the preferred home never reached GHL; organization was dropped too. Wizard now sends `preferredLocation`, API adds `Organization:` to the note. Verified with fetch intercepted (no real lead sent). tsc + next build clean.

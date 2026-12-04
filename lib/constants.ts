@@ -14,6 +14,9 @@ export const NAV_LINKS = [
   { label: 'Contact', href: '/contact' },
 ]
 
+// Program-wide facts shown as tags on every location card (owner knowledge base)
+export const PROGRAM_TAGS = ['Same-Day Placement', 'MAT-Friendly', '6-Month Program']
+
 export const LOCATIONS = [
   {
     name: 'Tampa',
@@ -220,20 +223,20 @@ export const FAQS = [
 ]
 
 export const REFERRER_TYPES = [
-  { value: 'treatment_center', label: 'Treatment Center' },
-  { value: 'hospital', label: 'Hospital / ER' },
-  { value: 'case_manager', label: 'Case Manager' },
-  { value: 'therapist', label: 'Therapist / Counselor' },
-  { value: 'family', label: 'Family Member' },
-  { value: 'self', label: 'Self-Referral' },
-  { value: 'other', label: 'Other' },
+  { value: 'treatment_center', label: 'Treatment Center', icon: 'building' },
+  { value: 'hospital', label: 'Hospital / ER', icon: 'hospital' },
+  { value: 'case_manager', label: 'Case Manager', icon: 'briefcase' },
+  { value: 'therapist', label: 'Therapist / Counselor', icon: 'message' },
+  { value: 'family', label: 'Family Member', icon: 'heart' },
+  { value: 'self', label: 'Self-Referral', icon: 'user' },
+  { value: 'other', label: 'Other', icon: 'more' },
 ]
 
 export const TIMEFRAMES = [
-  { value: 'immediate', label: 'Immediate (Today)' },
-  { value: 'within_week', label: 'Within 1 Week' },
-  { value: 'within_month', label: 'Within 1 Month' },
-  { value: 'planning', label: 'Just Planning Ahead' },
+  { value: 'immediate', label: 'Same day (arrive by 8 PM)' },
+  { value: 'within_week', label: 'Upcoming discharge (this week)' },
+  { value: 'within_month', label: 'Within 1 month' },
+  { value: 'planning', label: 'Just planning ahead' },
 ]
 
 export const FOOTER_LINKS = {

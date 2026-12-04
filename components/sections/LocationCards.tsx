@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import Button from '@/components/ui/Button'
-import { LOCATIONS } from '@/lib/constants'
+import { LOCATIONS, PROGRAM_TAGS } from '@/lib/constants'
 
 interface LocationCardsProps {
   title?: string
@@ -28,7 +28,7 @@ export default function LocationCards({
         <div className="grid md:grid-cols-3 gap-8">
           {LOCATIONS.map((location, index) => (
             <AnimatedSection key={location.slug} delay={index * 0.1} className="h-full">
-              <div className="group bg-sand-100 h-full flex flex-col overflow-hidden rounded-xl border border-sand-200/70 hover:shadow-xl transition-all duration-300">
+              <div className="group bg-sand-100 h-full flex flex-col overflow-hidden rounded-xl border border-sand-200/70 hover:shadow-xl motion-safe:hover:-translate-y-1 transition-all duration-300 ease-out">
                 {/* Location photo */}
                 <div className="relative h-44 overflow-hidden">
                   <Image
@@ -36,7 +36,7 @@ export default function LocationCards({
                     alt={`Sober living home in ${location.name}, Florida`}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover motion-safe:group-hover:scale-105 transition-transform duration-300 ease-out"
                   />
                 </div>
 
@@ -49,6 +49,16 @@ export default function LocationCards({
 
                 {/* Content */}
                 <div className="p-6 flex-1 flex flex-col">
+                  <ul className="flex flex-wrap gap-2 mb-4" aria-label="Program highlights">
+                    {PROGRAM_TAGS.map((tag) => (
+                      <li
+                        key={tag}
+                        className="px-2.5 py-1 rounded-full bg-white border border-sand-200 text-[11px] font-semibold uppercase tracking-wide text-terra-700"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
                   <p className="text-olive-700 mb-6 flex-1">{location.description}</p>
 
                   <ul className="space-y-3 mb-6">

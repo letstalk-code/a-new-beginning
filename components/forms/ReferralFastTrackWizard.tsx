@@ -3,8 +3,9 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Button from '@/components/ui/Button'
+import LineIcon from '@/components/ui/LineIcon'
 import FormSuccess from './FormSuccess'
-import { REFERRER_TYPES, TIMEFRAMES, LOCATIONS } from '@/lib/constants'
+import { REFERRER_TYPES, TIMEFRAMES, LOCATIONS, PHONE_LINK, PHONE_NUMBER } from '@/lib/constants'
 import { validateEmail, validatePhone } from '@/lib/utils'
 import { trackFormLead } from '@/lib/tracking'
 
@@ -44,6 +45,7 @@ export default function ReferralFastTrackWizard() {
   const [errors, setErrors] = useState<FormErrors>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
+  const [submitError, setSubmitError] = useState(false)
 
   const validateStep = (step: number): boolean => {
     const newErrors: FormErrors = {}
@@ -99,6 +101,7 @@ export default function ReferralFastTrackWizard() {
     if (!validateStep(3)) return
 
     setIsSubmitting(true)
+    setSubmitError(false)
 
     try {
       const response = await fetch('/api/lead', {
@@ -107,15 +110,18 @@ export default function ReferralFastTrackWizard() {
         body: JSON.stringify({
           type: 'referral',
           ...formData,
+          preferredLocation: formData.city,
         }),
       })
 
       if (response.ok) {
         setIsSuccess(true)
         trackFormLead('referral')
+      } else {
+        setSubmitError(true)
       }
     } catch {
-      // Handle error silently for now
+      setSubmitError(true)
     } finally {
       setIsSubmitting(false)
     }
@@ -149,43 +155,25 @@ export default function ReferralFastTrackWizard() {
 
   return (
     <div className="max-w-xl mx-auto">
-      {/* Progress Indicator */}
-      <div className="flex items-center justify-between mb-8">
-        {STEPS.map((step, index) => (
-          <div key={step.number} className="flex items-center">
-            <div className="flex flex-col items-center">
-              <div
-                className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold ${
-                  currentStep >= step.number
-                    ? 'bg-terra-500 text-white'
-                    : 'bg-sand-200 text-olive-700'
-                }`}
-              >
-                {currentStep > step.number ? (
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                    <path
-                      fillRule="evenodd"
-                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                ) : (
-                  step.number
-                )}
-              </div>
-              <span className="text-xs mt-2 text-olive-700 hidden sm:block">
-                {step.title}
-              </span>
-            </div>
-            {index < STEPS.length - 1 && (
-              <div
-                className={`w-12 sm:w-24 h-1 mx-2 ${
-                  currentStep > step.number ? 'bg-terra-500' : 'bg-sand-200'
-                }`}
-              />
-            )}
-          </div>
-        ))}
+      {/* Progress bar */}
+      <div className="mb-8">
+        <div className="flex items-center justify-between text-sm mb-2">
+          <span className="font-semibold text-forest-900">{STEPS[currentStep - 1].title}</span>
+          <span className="text-olive-700">Step {currentStep} of {STEPS.length}</span>
+        </div>
+        <div
+          className="h-2 rounded-full bg-sand-200 overflow-hidden"
+          role="progressbar"
+          aria-label="Referral progress"
+          aria-valuemin={1}
+          aria-valuemax={STEPS.length}
+          aria-valuenow={currentStep}
+        >
+          <div
+            className="h-full rounded-full bg-terra-500 transition-[width] duration-300 ease-out"
+            style={{ width: `${(currentStep / STEPS.length) * 100}%` }}
+          />
+        </div>
       </div>
 
       {/* Form Steps */}
@@ -211,13 +199,20 @@ export default function ReferralFastTrackWizard() {
                       onClick={() =>
                         setFormData({ ...formData, referrerType: type.value })
                       }
-                      className={`p-4 rounded-lg border-2 text-left transition-colors ${
+                      aria-pressed={formData.referrerType === type.value}
+                      className={`relative p-4 rounded-lg border-2 text-left flex items-center gap-3 transition-colors ${
                         formData.referrerType === type.value
                           ? 'border-terra-500 bg-terra-500/5'
-                          : 'border-sand-200 hover:border-sand-200/80'
+                          : 'border-sand-200 hover:border-terra-500/40'
                       }`}
                     >
-                      <span className="font-medium text-forest-900">{type.label}</span>
+                      <LineIcon name={type.icon} className="w-5 h-5 text-terra-700 flex-shrink-0" />
+                      <span className="font-medium text-forest-900 pr-5">{type.label}</span>
+                      {formData.referrerType === type.value && (
+                        <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-terra-500 text-white flex items-center justify-center">
+                          <LineIcon name="check" className="w-3 h-3" />
+                        </span>
+                      )}
                     </button>
                   ))}
                 </div>
@@ -263,7 +258,7 @@ export default function ReferralFastTrackWizard() {
 
               <div>
                 <label className="block text-sm font-medium text-forest-900 mb-3">
-                  When does the client need placement? *
+                  How urgent is placement? *
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   {TIMEFRAMES.map((tf) => (
@@ -428,6 +423,17 @@ export default function ReferralFastTrackWizard() {
             </Button>
           )}
         </div>
+
+        {submitError && (
+          <p role="alert" className="mt-4 text-sm text-red-600 text-center">
+            We couldn&apos;t send your referral. Please call us at{' '}
+            <a href={PHONE_LINK} className="font-semibold underline">{PHONE_NUMBER}</a>.
+          </p>
+        )}
+
+        <p className="mt-4 text-xs text-olive-700 text-center">
+          We respond within 1 hour during business hours · Confidential
+        </p>
       </form>
     </div>
   )

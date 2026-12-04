@@ -38,10 +38,10 @@ export default function FAQAccordion({
         <div className="max-w-3xl mx-auto">
           {faqs.map((faq, index) => (
             <AnimatedSection key={index} delay={index * 0.05}>
-              <div className="border-b border-gray-200 bg-white mb-2">
+              <div className="bg-white mb-3 rounded-xl border border-sand-200/70 overflow-hidden">
                 <button
                   type="button"
-                  className="w-full py-6 px-6 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
+                  className="w-full py-6 px-6 flex items-center justify-between text-left hover:bg-sand-100/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-terra-500"
                   onClick={() => toggleItem(index)}
                   aria-expanded={openIndex === index}
                 >
@@ -54,7 +54,8 @@ export default function FAQAccordion({
                     }`}
                   >
                     <svg
-                      className={`w-4 h-4 transition-transform duration-300 ${
+                      aria-hidden="true"
+                      className={`w-4 h-4 transition-transform duration-300 ease-out ${
                         openIndex === index ? 'rotate-180' : ''
                       }`}
                       fill="none"
@@ -76,7 +77,7 @@ export default function FAQAccordion({
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: 'easeInOut' }}
+                      transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
                       className="overflow-hidden"
                     >
                       <div className="px-6 pb-6">

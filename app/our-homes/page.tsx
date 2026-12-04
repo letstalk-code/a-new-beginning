@@ -1,10 +1,10 @@
 import { Metadata } from 'next'
-import Image from 'next/image'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import Card, { CardTitle, CardDescription } from '@/components/ui/Card'
 import LocationCards from '@/components/sections/LocationCards'
 import FAQAccordion from '@/components/sections/FAQAccordion'
 import CalloutBanner from '@/components/sections/CalloutBanner'
+import HomeGallery from '@/components/sections/HomeGallery'
 import { HOME_EXPECTATIONS } from '@/lib/constants'
 
 export const metadata: Metadata = {
@@ -80,26 +80,7 @@ export default function OurHomesPage() {
       {/* Photo gallery */}
       <section className="pb-16 lg:pb-24 bg-white">
         <div className="container-custom">
-          <div className="grid md:grid-cols-3 gap-6">
-            {GALLERY.map((photo, index) => (
-              <AnimatedSection key={photo.src} delay={index * 0.05}>
-                <figure className="group">
-                  <div className="relative h-56 lg:h-64 rounded-xl overflow-hidden shadow-sm">
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <figcaption className="mt-3 text-center font-heading font-semibold text-forest-900">
-                    {photo.label}
-                  </figcaption>
-                </figure>
-              </AnimatedSection>
-            ))}
-          </div>
+          <HomeGallery photos={GALLERY} />
         </div>
       </section>
 

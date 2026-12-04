@@ -14,6 +14,7 @@ type LeadPayload = {
   preferredLocation?: string
   timeframe?: string
   notes?: string
+  organization?: string
 }
 
 function splitName(full: string): { firstName: string; lastName: string } {
@@ -61,6 +62,7 @@ export async function POST(request: NextRequest) {
   const notesLines: string[] = []
   if (data.message) notesLines.push(`Message: ${data.message}`)
   if (data.notes) notesLines.push(`Notes: ${data.notes}`)
+  if (data.organization) notesLines.push(`Organization: ${data.organization}`)
   if (data.clientName && data.clientName !== data.name) notesLines.push(`Client: ${data.clientName}`)
   if (data.preferredLocation) notesLines.push(`Preferred location: ${data.preferredLocation}`)
   if (data.timeframe) notesLines.push(`Timeframe: ${data.timeframe}`)
