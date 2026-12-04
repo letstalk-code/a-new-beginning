@@ -9,7 +9,7 @@ const TRUST_FACTS = [
   {
     stat: '3',
     label: 'Locations',
-    description: 'Homes in Tampa, St. Petersburg, and New Port Richey — men\'s and women\'s houses.',
+    description: 'Homes in Tampa, St. Petersburg, and New Port Richey, with separate men\'s and women\'s houses.',
   },
   {
     stat: '24/7',
@@ -19,7 +19,7 @@ const TRUST_FACTS = [
   {
     stat: 'Same Day',
     label: 'Placement',
-    description: 'Qualified residents can move in the day they call — arrive by 8:00 PM.',
+    description: 'Qualified residents can move in the day they call if they arrive by 8:00 PM.',
   },
 ]
 

@@ -20,7 +20,7 @@ export const LOCATIONS = [
     slug: 'tampa',
     image: '/home-tampa.jpg',
     description: 'Our flagship location in the heart of Tampa, offering structured sober living in a supportive community environment.',
-    address: 'Tampa, FL — call for address',
+    address: 'Tampa, FL (call for address)',
     features: ['Private and shared rooms', 'Near public transit', 'Daily meetings on-site or nearby'],
   },
   {
@@ -36,7 +36,7 @@ export const LOCATIONS = [
     slug: 'new-port-richey',
     image: '/home-new-port-richey.jpg',
     description: 'A quiet, residential setting ideal for building a strong foundation in early recovery.',
-    address: 'New Port Richey, FL — call for address',
+    address: 'New Port Richey, FL (call for address)',
     features: ['Quiet neighborhood', 'Large common areas', 'Structured environment'],
   },
 ]
@@ -63,7 +63,7 @@ export const PROCESS_STEPS = [
   {
     number: 2,
     title: 'Quick Assessment',
-    description: 'We review the client\'s needs and recovery goals and confirm bed availability. We\'re a private-pay program — our admissions team walks through payment options on the call.',
+    description: 'We review the client\'s needs and recovery goals and confirm bed availability. We\'re a private-pay program, and our admissions team walks through payment options on the call.',
   },
   {
     number: 3,
@@ -149,7 +149,7 @@ export const HOME_EXPECTATIONS = [
   },
   {
     title: 'Drug Testing',
-    description: 'Random drug testing twice per week — included at no extra cost.',
+    description: 'Random drug testing twice per week, included at no extra cost.',
   },
   {
     title: 'House Participation',
@@ -191,7 +191,7 @@ export const FAQS = [
   },
   {
     question: 'Do you accept insurance?',
-    answer: 'We\'re a private-pay sober living program — we don\'t bill insurance directly. Our admissions team will walk through payment options when you call.',
+    answer: 'We\'re a private-pay sober living program. We don\'t bill insurance directly. Our admissions team will walk through payment options when you call.',
   },
   {
     question: 'What is the minimum stay requirement?',
@@ -199,7 +199,7 @@ export const FAQS = [
   },
   {
     question: 'Are your homes co-ed?',
-    answer: 'No — we have separate homes for men and women so each environment stays safe and focused on recovery.',
+    answer: 'No. We have separate homes for men and women so each environment stays safe and focused on recovery.',
   },
   {
     question: 'Do you accept residents on MAT (Suboxone or Naltrexone)?',
@@ -207,7 +207,7 @@ export const FAQS = [
   },
   {
     question: 'Can you take same-day admissions?',
-    answer: 'Yes — same-day placement is available as long as the resident can arrive by 8:00 PM. If transportation is an issue, we can pick up from detox, the airport, or jail.',
+    answer: 'Yes. Same-day placement is available as long as the resident can arrive by 8:00 PM. If transportation is an issue, we can pick up from detox, the airport, or jail.',
   },
   {
     question: 'What happens if someone relapses?',

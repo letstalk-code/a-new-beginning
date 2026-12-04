@@ -6,8 +6,8 @@ import CalloutBanner from '@/components/sections/CalloutBanner'
 import ContactPanel from '@/components/sections/ContactPanel'
 
 export const metadata: Metadata = {
-  title: 'Admissions — Same-Day Move-In Available',
-  description: 'Learn about our admissions process. Private-pay sober living for men and women in Tampa Bay. Same-day move-in available — arrive by 8 PM.',
+  title: 'Admissions: Same-Day Move-In Available',
+  description: 'Learn about our admissions process. Private-pay sober living for men and women in Tampa Bay. Same-day move-in available if you arrive by 8 PM.',
   alternates: { canonical: '/admissions' },
 }
 
@@ -41,7 +41,7 @@ const PAYMENT_OPTIONS = [
   },
   {
     title: 'Weekly or Monthly',
-    description: 'Pay weekly or monthly — we\'ll work out a schedule that makes sense.',
+    description: 'Pay weekly or monthly. We\'ll work out a schedule that makes sense.',
   },
   {
     title: 'Family & Sponsor Support',

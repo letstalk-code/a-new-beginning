@@ -175,7 +175,7 @@ export default function NewPortRicheyPage() {
                 quiet residential setting suits early recovery: large common areas
                 for community, a structured daily routine, and recovery meetings
                 nearby. Residents attend a meeting every day, keep a 10:00 PM
-                weekday curfew, and complete random drug testing twice a week —
+                weekday curfew, and complete random drug testing twice a week,
                 included in rent along with utilities.
               </p>
               <p>
@@ -183,7 +183,7 @@ export default function NewPortRicheyPage() {
                 There&apos;s no move-in fee, payment can be weekly or monthly, and we
                 accept residents on MAT (Suboxone or Naltrexone). Men and women live
                 in separate homes. Same-day placement is available when you can
-                arrive by 8:00 PM — and we can pick up from detox, the airport, or
+                arrive by 8:00 PM, and we can pick up from detox, the airport, or
                 jail if getting here is the hard part.
               </p>
               <p>

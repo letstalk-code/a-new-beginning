@@ -8,7 +8,7 @@ import CalloutBanner from '@/components/sections/CalloutBanner'
 import { HOME_EXPECTATIONS } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Our Homes — Structured Recovery Housing',
+  title: 'Our Homes: Structured Recovery Housing',
   description: 'Tour our sober living homes in Tampa Bay. Clean, comfortable, and supportive environments designed to help you succeed in recovery.',
   alternates: { canonical: '/our-homes' },
 }

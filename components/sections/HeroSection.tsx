@@ -31,7 +31,7 @@ export default function HeroSection() {
               href={PHONE_LINK}
               className="inline-block text-forest-900 hover:text-terra-700 text-lg font-semibold tracking-wide mb-6"
             >
-              {PHONE_NUMBER} &mdash; answered 24/7
+              {PHONE_NUMBER} · answered 24/7
             </a>
 
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3">

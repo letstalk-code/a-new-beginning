@@ -176,7 +176,7 @@ export default function TampaPage() {
                 across the city, employers are hiring, and the bus network makes it
                 possible to hold a job without a car. Residents attend a recovery
                 meeting daily, keep a 10:00 PM weekday curfew, and complete random
-                drug testing twice a week — included in rent, along with utilities.
+                drug testing twice a week, included in rent along with utilities.
               </p>
               <p>
                 We&apos;re a private-pay program established in 2015, with no move-in
@@ -184,7 +184,7 @@ export default function TampaPage() {
                 MAT (Suboxone or Naltrexone), and men and women live in separate
                 homes. If you&apos;re coming from a treatment center, hospital, or
                 detox anywhere in Tampa Bay, same-day placement is available when you
-                can arrive by 8:00 PM — and if transportation is the obstacle, we can
+                can arrive by 8:00 PM. If transportation is the obstacle, we can
                 pick you up from detox, the airport, or jail.
               </p>
               <p>

@@ -29,7 +29,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <ContactPanel title="Reach Us Directly" subtitle="Call or text and a real person answers — 24 hours a day, 7 days a week." />
+      <ContactPanel title="Reach Us Directly" subtitle="Call or text and a real person answers, 24 hours a day, 7 days a week." />
 
       {/* Contact Form Section */}
       <section className="py-16 lg:py-24 bg-sand-100">

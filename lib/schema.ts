@@ -10,7 +10,7 @@ export function localBusinessSchema(slug: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    name: `${SITE_NAME} — ${location.name}`,
+    name: `${SITE_NAME}, ${location.name}`,
     url: `${SITE_URL}/locations/${slug}`,
     image: `${SITE_URL}/hero-bg.jpg`,
     telephone: PHONE_NUMBER,

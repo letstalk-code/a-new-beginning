@@ -173,7 +173,7 @@ export default function StPetersburgPage() {
                 Our St. Petersburg home at 1651 29th Ave N is where A New Beginning
                 started in 2015, and it&apos;s still the heart of what we do. The
                 house sits in a quiet residential neighborhood in Pinellas County
-                with a strong recovery community around it — daily AA and NA
+                with a strong recovery community around it: daily AA and NA
                 meetings, sponsors, and sober activities are all close by. Residents
                 attend a recovery meeting every day, keep a 10:00 PM weekday curfew,
                 and complete random drug testing twice a week at no extra cost.

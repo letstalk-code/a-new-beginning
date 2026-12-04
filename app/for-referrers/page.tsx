@@ -5,7 +5,7 @@ import ReferralFastTrackWizard from '@/components/forms/ReferralFastTrackWizard'
 import ContactPanel from '@/components/sections/ContactPanel'
 
 export const metadata: Metadata = {
-  title: 'Refer a Client — Fast Sober Living Placement',
+  title: 'Refer a Client: Fast Sober Living Placement',
   description: 'Fast, easy referral process for treatment centers, hospitals, case managers, and families. Same-day placement available. Submit a referral online or call us now.',
   alternates: { canonical: '/for-referrers' },
 }

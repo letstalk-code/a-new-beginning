@@ -27,7 +27,7 @@ export default function Header() {
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link href="/" className="flex-shrink-0 flex items-center gap-3" aria-label="A New Beginning Sober Living — home">
+          <Link href="/" className="flex-shrink-0 flex items-center gap-3" aria-label="A New Beginning Sober Living home page">
             <Image
               src="/logo.png"
               alt=""
