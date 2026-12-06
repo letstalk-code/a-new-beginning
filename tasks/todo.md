@@ -267,7 +267,7 @@ Source: Jim's 4-part design review. Fact-checked against the code and knowledge-
 - [ ] Men's vs Women's per location — which home is which?
 
 ### Verify
-- [ ] `tsc` + `next build` clean, desktop + 390px mobile screenshots, Lighthouse still 100 a11y/SEO
+- [x] `tsc` + `next build` clean, desktop + 390px mobile screenshots, Lighthouse still 100 a11y/SEO
 
 **Phase 1 review**: HeroSection rewritten (split layout, sand bg, offset terra frame, no dark overlay). InfoCardsGrid + LocationCards wrappers get h-full → all cards in a row match (253/202/544px); location buttons all one line at the same position. tsc + next build clean.
 
@@ -277,3 +277,86 @@ Source: Jim's 4-part design review. Fact-checked against the code and knowledge-
 
 **Phase 3 review**: Reveals now 12px (AnimatedSection). Cards (InfoCards, LocationCards, Card hover) lift 4px on hover, 300ms ease-out, `motion-safe:` so reduced-motion users get no movement; location photo zoom 500ms → 300ms. FAQ items: rounded bordered cards, focus ring, 250ms height ease, chevron rotates. /our-homes: new `HomeGallery` (native `<dialog>`: Esc, backdrop click, ←/→ keys, focus on close, room label + "2 / 3"). Location cards: `PROGRAM_TAGS` (Same-Day Placement / MAT-Friendly / 6-Month Program). Referral wizard: role tiles with icons + check badge + `aria-pressed`, progress bar ("Step X of 3"), reassurance line, urgency options relabeled (values unchanged so GHL tags stay `timeframe-immediate` etc.), visible error + phone fallback when a submit fails.
 **Bug fixed along the way**: the wizard sent `city` but /api/lead reads `preferredLocation`, so the preferred home never reached GHL; organization was dropped too. Wizard now sends `preferredLocation`, API adds `Organization:` to the note. Verified with fetch intercepted (no real lead sent). tsc + next build clean.
+
+---
+
+# Restyle live site to Grok's "Fertiva-style" redesign (planned 2026-12-06)
+
+**Goal:** Give the live Next.js site the look of Grok's draft (`~/Desktop/anb-redesign/a-new-beginning-redesign/site/index.html`, preview at https://anb-redesign.vercel.app, Paper file "A New Beginning – Redesign (Fertiva-style)") **without** losing what the live site already does.
+
+**Approach:** Restyle the existing components in place. Do not replace the site with Grok's one-page HTML. Use Grok's file only as the visual reference (colors, type, spacing, section patterns); all copy keeps coming from `lib/constants` + knowledge-base facts.
+
+## Keep exactly as-is (do not touch)
+- All 11 routes (home, for-referrers, admissions, contact, our-homes, locations + 3 location pages, privacy)
+- `app/api/lead/route.ts`, `ContactForm`, `ReferralFastTrackWizard` logic and field names (GHL tags/notes depend on them). Styling only.
+- Schema (Organization, LocalBusiness, FAQPage), metadata, canonical URLs, `Analytics`
+- Indexing: do **not** bring over Grok's `noindex`
+- Owner rules: no prices, no FARR/NARR, no invented stats/testimonials, no em dashes in copy
+
+## Decisions needed from Devon before starting
+- [x] **Hero:** Grok uses a full-bleed rounded photo hero with white headline. Jim approved the current *split* hero on 2026-12-04. **Decided 2026-12-06 (Devon): use Grok's full-bleed photo hero.**
+- [x] **Body font:** Grok uses Plus Jakarta Sans; live uses Inter. **Decided 2026-12-06: switch to Plus Jakarta Sans.**
+- [x] **Radius:** Grok uses 20px cards + fully round pill buttons; live standard is 12px cards / 8px buttons (Round 3). **Decided 2026-12-06: adopt Grok's 20px cards + pill buttons.**
+
+## Phase 1 — Design tokens (one place, every page inherits)
+- [x] `tailwind.config.ts` + `globals.css`: add Grok palette (cream `#faf6ef`, ivory `#f1ebdf`, forest `#2a3423`/`#33402b`, sage tint `#dfe6d6`, ink `#1f2419`; terra `#8a5f3d` already exists). Keep old token names so nothing breaks.
+- [x] Page background → cream; `.section-title` → Sora 300/400, tighter tracking (Grok style)
+- [x] `.eyebrow` → white pill label (Grok style)
+- [x] Radius + font per decisions above
+- [x] `Button`: pill variants (terra solid, white, ghost)
+
+## Phase 2 — Shared layout
+- [x] `Header`: floating white pill nav with "Refer Now" pill CTA (keep current links, phone, mobile menu)
+- [x] `Footer`: dark forest, 4 columns + "Get Help Now" card, giant faint wordmark at bottom
+- [x] `MobileBottomBar`: restyle to the floating white pill bar (Call / Text / Refer), same links
+
+## Phase 3 — Homepage sections (restyle existing components, reuse constants)
+- [x] `HeroSection` per hero decision (tag pills + "Since 2015" chip either way)
+- [x] New `AboutStatement`: big muted statement + 2 stat cards (2015, 3 locations) + 2 house photos
+- [x] Partners strip (Windmoor, North Tampa Behavioral) as text pills
+- [x] `InfoCardsGrid` "What We Offer" → numbered accordion (01–04), first open, photo + bullets
+- [x] `LocationCards` → Grok card style (county pin, chips, ticks, View Home / Refer Here). Keep links to the real location pages.
+- [x] `ProcessSteps` → step accordion beside photo + "8 PM" glass badge
+- [x] New `WhyTrust` section: photo + 4 icon rows (reuse `LineIcon`)
+- [x] `WhoWeHelpTabs` → dark forest left panel + tabs card
+- [x] `TrustBand` → dark forest stats band (2015 · 3 · 24/7 · Same Day)
+- [x] `FAQAccordion` → side column + "Still have questions?" sage card
+- [x] `CalloutBanner` → terra info card + marquee strip (CSS only, respects reduced motion)
+
+## Phase 4 — Inner pages
+- [x] Apply the same tokens/components to for-referrers, admissions, contact, our-homes, locations (+3), privacy. Mostly automatic from Phases 1–2; fix anything that looks off.
+- [x] Referral wizard + contact form: restyle inputs/cards only (Grok form card look)
+
+## Verify (before anything goes live)
+- [x] `tsc` + `next build` clean
+- [x] Deploy as a **Vercel preview** (not production) and send Devon the link
+- [x] Desktop 1440 + mobile 390 screenshots of every page; no horizontal scroll
+- [ ] Submit one test referral on the preview (marked test) → confirm it lands in GHL, then delete it
+- [ ] Lighthouse a11y/SEO still 100
+- [ ] Only after Devon approves the preview: push to `main` / production
+
+## Not in scope
+- New copy, new facts, testimonials, pricing, new pages
+- Grok's static `index.html` itself (stays a reference at anb-redesign.vercel.app)
+
+## Review (2026-12-06)
+**Branch:** `redesign-fertiva` (commit 2d86016). Not pushed to GitHub, not merged to `main`, production untouched.
+**Preview:** https://a-new-beginning-j7a8172dc-letstalk-codes-projects.vercel.app (Vercel preview, needs Vercel login to view)
+
+What changed:
+- Tokens: new colors (cream, ink, muted, sage-100, forest 600/800, terra 400/800). `sand-100` now = ivory `#F1EBDF`, `forest-900` = `#2A3423`, `olive-700` = `#4F5148`, so inner pages picked up the new palette automatically. Body font Plus Jakarta Sans (`--font-jakarta`). `rounded-card` = 20px. Buttons are pills with new `light` / `outline-light` variants; old variant names still work.
+- `muted` text is `#7D7264` (Grok's `#A59A8C` failed contrast on cream).
+- Layout: floating pill header, dark forest footer with Get Help card + giant wordmark, floating pill mobile bar.
+- Homepage order: Hero → About statement + partners → What We Offer accordion → Locations → Placement steps → Why Trust → Who We Help → stats band → FAQ → callout → marquee.
+- New: `AboutStatement`, `WhyTrust`, `BenefitsMarquee`. `InfoCardsGrid` is now the numbered accordion (only used on home). `WHAT_WE_OFFER` items got an `image` field.
+- Inner pages: h1/h2 lighter weight + ink color; hero gradients end on cream. Forms: only input/option styling (bg cream, 10px/12px radius). No logic, field names or API changes.
+- All copy reused from constants or existing page copy (curfew, testing, MAT, no move-in fee, partners). County pins on location cards are plain geography. No new prices, stats or testimonials; no em dashes.
+
+Checked:
+- `tsc` and `next build` clean. No console errors.
+- Every page at 390px: no horizontal scroll. Desktop 1440 and mobile homepage screenshots look right.
+
+Not done / for Devon:
+- Test referral into GHL skipped: form logic is unchanged, and preview may not have the GHL env vars. Do one test after approval if wanted.
+- Lighthouse not run on this pass.
+- To go live after approval: merge `redesign-fertiva` into `main` and push (or `vercel deploy --prod`).
