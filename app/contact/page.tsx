@@ -15,10 +15,10 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <section className="page-hero bg-gradient-to-b from-sand-100 to-white">
+      <section className="page-hero bg-gradient-to-b from-sand-100 to-cream">
         <div className="container-custom">
           <AnimatedSection className="max-w-3xl mx-auto text-center">
-            <h1 className="font-heading text-4xl sm:text-5xl font-bold text-forest-900 mb-6">
+            <h1 className="font-heading text-4xl sm:text-5xl font-normal tracking-[-0.035em] text-ink mb-6">
               Get in Touch
             </h1>
             <p className="text-lg text-olive-700">
@@ -36,7 +36,7 @@ export default function ContactPage() {
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-12">
             <AnimatedSection>
-              <h2 className="font-heading text-3xl font-bold text-forest-900 mb-6">
+              <h2 className="font-heading text-3xl font-normal tracking-[-0.035em] text-ink mb-6">
                 Send Us a Message
               </h2>
               <p className="text-olive-700 mb-8">
@@ -49,13 +49,13 @@ export default function ContactPage() {
             </AnimatedSection>
 
             <AnimatedSection delay={0.1}>
-              <h2 className="font-heading text-3xl font-bold text-forest-900 mb-6">
+              <h2 className="font-heading text-3xl font-normal tracking-[-0.035em] text-ink mb-6">
                 Contact Information
               </h2>
 
               <div className="space-y-6">
                 <Card>
-                  <h3 className="font-heading font-semibold text-forest-900 mb-4">
+                  <h3 className="font-heading font-medium text-ink mb-4">
                     Main Office
                   </h3>
                   <div className="space-y-3 text-olive-700">
@@ -75,7 +75,7 @@ export default function ContactPage() {
                 </Card>
 
                 <Card>
-                  <h3 className="font-heading font-semibold text-forest-900 mb-4">
+                  <h3 className="font-heading font-medium text-ink mb-4">
                     Our Locations
                   </h3>
                   <div className="space-y-4">
@@ -95,7 +95,7 @@ export default function ContactPage() {
                 </Card>
 
                 <Card>
-                  <h3 className="font-heading font-semibold text-forest-900 mb-4">
+                  <h3 className="font-heading font-medium text-ink mb-4">
                     Office Hours
                   </h3>
                   <div className="space-y-2 text-olive-700">

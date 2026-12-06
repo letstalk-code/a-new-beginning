@@ -1,32 +1,43 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import Button from '@/components/ui/Button'
 import { PHONE_NUMBER, PHONE_LINK, EMAIL, EMAIL_LINK, FOOTER_LINKS } from '@/lib/constants'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-forest-900 text-white pb-24 lg:pb-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+    <footer className="bg-forest-900 text-white/70 pt-20 lg:pt-24 pb-24 lg:pb-0 overflow-hidden">
+      <div className="max-w-[1376px] mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.7fr_1.1fr] gap-12 lg:gap-10">
           {/* Brand */}
-          <div className="lg:col-span-1">
-            <Image
-              src="/logo.png"
-              alt="A New Beginning Sober Living"
-              width={100}
-              height={100}
-              className="h-20 w-auto mb-6 brightness-0 invert opacity-90"
-            />
-            <p className="text-white/70 text-sm leading-relaxed mb-6">
+          <div>
+            <Link href="/" className="flex items-center gap-3.5" aria-label="A New Beginning Sober Living home page">
+              <Image
+                src="/logo.png"
+                alt=""
+                width={64}
+                height={64}
+                className="h-16 w-16 rounded-full bg-white"
+              />
+              <span>
+                <span className="block font-heading text-2xl font-medium tracking-[-0.03em] text-white leading-tight">
+                  A New Beginning
+                </span>
+                <span className="block mt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-terra-400">
+                  Sober Living · Est. 2015
+                </span>
+              </span>
+            </Link>
+            <p className="text-[15px] leading-relaxed mt-6 max-w-sm">
               Providing safe, structured sober living environments in Tampa Bay.
               Supporting recovery one day at a time.
             </p>
-            <div className="flex flex-col gap-2 text-sm">
-              <a href={PHONE_LINK} className="text-white/70 hover:text-terra-500 transition-colors">
+            <div className="flex flex-col gap-2.5 mt-6 text-[15px]">
+              <a href={PHONE_LINK} className="text-white hover:text-terra-400 transition-colors">
                 {PHONE_NUMBER}
               </a>
-              <a href={EMAIL_LINK} className="text-white/70 hover:text-terra-500 transition-colors">
+              <a href={EMAIL_LINK} className="text-white hover:text-terra-400 transition-colors break-words">
                 {EMAIL}
               </a>
             </div>
@@ -34,16 +45,11 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-heading font-semibold text-sm uppercase tracking-wider mb-6 text-white">
-              Quick Links
-            </h3>
+            <h3 className="font-heading font-medium text-base text-white mb-5">Quick Links</h3>
             <ul className="space-y-3">
               {FOOTER_LINKS.quickLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-white/70 hover:text-terra-500 transition-colors text-sm"
-                  >
+                  <Link href={link.href} className="hover:text-white transition-colors text-[15px]">
                     {link.label}
                   </Link>
                 </li>
@@ -53,16 +59,11 @@ export default function Footer() {
 
           {/* Locations */}
           <div>
-            <h3 className="font-heading font-semibold text-sm uppercase tracking-wider mb-6 text-white">
-              Our Locations
-            </h3>
+            <h3 className="font-heading font-medium text-base text-white mb-5">Our Locations</h3>
             <ul className="space-y-3">
               {FOOTER_LINKS.locations.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-white/70 hover:text-terra-500 transition-colors text-sm"
-                  >
+                  <Link href={link.href} className="hover:text-white transition-colors text-[15px]">
                     {link.label}
                   </Link>
                 </li>
@@ -71,35 +72,36 @@ export default function Footer() {
           </div>
 
           {/* Get Help */}
-          <div>
-            <h3 className="font-heading font-semibold text-sm uppercase tracking-wider mb-6 text-white">
-              Get Help Now
-            </h3>
-            <p className="text-white/70 text-sm mb-6 leading-relaxed">
+          <div className="bg-forest-800 border border-white/[0.08] rounded-card p-7">
+            <h3 className="font-heading font-medium text-[22px] text-white">Get Help Now</h3>
+            <p className="text-[15px] mt-2.5 leading-relaxed">
               Ready to take the next step? We&apos;re here 24/7 to help.
             </p>
-            <Link
-              href="/for-referrers"
-              className="inline-block bg-terra-700 text-white px-6 py-3 font-semibold text-sm uppercase tracking-wider hover:bg-terra-700/90 transition-colors"
-            >
-              Refer a Client
-            </Link>
+            <div className="flex flex-wrap gap-2.5 mt-6">
+              <Button href="/for-referrers">Refer a Client</Button>
+              <Button href={PHONE_LINK} variant="outline-light">Call</Button>
+            </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-white/10">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-white/70 text-sm">
-              &copy; {currentYear} A New Beginning Sober Living. All rights reserved.
-            </p>
-            <div className="flex items-center gap-6 text-sm">
-              <Link href="/privacy" className="text-white/70 hover:text-white transition-colors">
-                Privacy Policy
-              </Link>
-              <span className="text-sand-200 font-medium">Est. 2015</span>
-            </div>
-          </div>
+        <div className="mt-16 pt-7 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-4 text-sm">
+          <p>&copy; {currentYear} A New Beginning Sober Living. All rights reserved.</p>
+          <p>
+            <Link href="/privacy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <span className="mx-2" aria-hidden="true">·</span>
+            Est. 2015
+          </p>
+        </div>
+
+        {/* Giant faint wordmark */}
+        <div
+          className="hidden sm:block font-heading font-medium text-[#EFE6D6] whitespace-nowrap text-center select-none leading-[0.78] tracking-[-0.06em] mt-12 translate-y-[12%] text-[clamp(56px,11.2vw,172px)]"
+          aria-hidden="true"
+        >
+          A New Beginning
         </div>
       </div>
     </footer>

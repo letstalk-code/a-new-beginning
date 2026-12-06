@@ -37,7 +37,7 @@ export default function FormSuccess({
         </svg>
       </div>
 
-      <h3 className="font-heading text-2xl font-bold text-forest-900 mb-4">
+      <h3 className="font-heading text-2xl font-medium text-ink mb-4">
         {title}
       </h3>
 

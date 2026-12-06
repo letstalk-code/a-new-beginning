@@ -41,13 +41,13 @@ export default function NewPortRicheyPage() {
       />
 
       {/* Hero */}
-      <section className="page-hero bg-gradient-to-b from-sand-100 to-white">
+      <section className="page-hero bg-gradient-to-b from-sand-100 to-cream">
         <div className="container-custom">
           <AnimatedSection className="max-w-3xl mx-auto text-center">
             <span className="inline-block px-4 py-1 bg-terra-500/10 text-terra-700 rounded-full text-sm font-medium mb-4">
               New Port Richey Location
             </span>
-            <h1 className="font-heading text-4xl sm:text-5xl font-bold text-forest-900 mb-6">
+            <h1 className="font-heading text-4xl sm:text-5xl font-normal tracking-[-0.035em] text-ink mb-6">
               Sober Living in New Port Richey
             </h1>
             <p className="text-lg text-olive-700 mb-8">
@@ -87,7 +87,7 @@ export default function NewPortRicheyPage() {
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-12">
             <AnimatedSection>
-              <h2 className="font-heading text-3xl font-bold text-forest-900 mb-6">
+              <h2 className="font-heading text-3xl font-normal tracking-[-0.035em] text-ink mb-6">
                 Why Choose New Port Richey?
               </h2>
               <p className="text-olive-700 mb-6">
@@ -118,7 +118,7 @@ export default function NewPortRicheyPage() {
 
             <AnimatedSection delay={0.1}>
               <Card className="h-full">
-                <h3 className="font-heading text-xl font-semibold text-forest-900 mb-6">
+                <h3 className="font-heading text-xl font-medium text-ink mb-6">
                   Nearby Resources
                 </h3>
                 <div className="space-y-4">
@@ -144,7 +144,7 @@ export default function NewPortRicheyPage() {
       <section className="py-16 lg:py-24 bg-sand-100">
         <div className="container-custom">
           <AnimatedSection className="text-center mb-12">
-            <h2 className="font-heading text-3xl font-bold text-forest-900 mb-4">
+            <h2 className="font-heading text-3xl font-normal tracking-[-0.035em] text-ink mb-4">
               Home Features
             </h2>
           </AnimatedSection>
@@ -165,7 +165,7 @@ export default function NewPortRicheyPage() {
       <section className="py-16 lg:py-24 bg-white">
         <div className="container-custom">
           <AnimatedSection className="max-w-3xl mx-auto">
-            <h2 className="font-heading text-3xl font-bold text-forest-900 mb-6">
+            <h2 className="font-heading text-3xl font-normal tracking-[-0.035em] text-ink mb-6">
               Sober Living in New Port Richey, Florida
             </h2>
             <div className="space-y-4 text-olive-700 leading-relaxed">

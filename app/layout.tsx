@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Sora, Inter } from 'next/font/google'
+import { Sora, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
@@ -9,13 +9,14 @@ import { SITE_NAME, SITE_URL, PHONE_NUMBER, EMAIL } from '@/lib/constants'
 
 const sora = Sora({
   subsets: ['latin'],
+  weight: ['300', '400', '500', '600'],
   variable: '--font-sora',
   display: 'swap',
 })
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-jakarta',
   display: 'swap',
 })
 
@@ -67,7 +68,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${sora.variable} ${inter.variable}`}>
+    <html lang="en" className={`${sora.variable} ${jakarta.variable}`}>
       <body className="min-h-screen flex flex-col">
         <script
           type="application/ld+json"

@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { ButtonHTMLAttributes, AnchorHTMLAttributes } from 'react'
 
-type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost'
+type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'light' | 'outline-light'
 type ButtonSize = 'sm' | 'md' | 'lg'
 
 interface BaseButtonProps {
@@ -24,16 +24,18 @@ interface ButtonAsLink extends BaseButtonProps, Omit<AnchorHTMLAttributes<HTMLAn
 type ButtonProps = ButtonAsButton | ButtonAsLink
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: 'bg-terra-700 text-white hover:bg-terra-700/90 border-2 border-terra-700',
-  secondary: 'bg-forest-900 text-white hover:bg-forest-700 border-2 border-forest-900',
-  outline: 'border-2 border-forest-900 text-forest-900 hover:bg-forest-900 hover:text-white bg-transparent',
-  ghost: 'text-forest-900 hover:bg-forest-900/10 border-2 border-transparent',
+  primary: 'bg-terra-700 text-white hover:bg-terra-800 border border-terra-700 hover:border-terra-800',
+  secondary: 'bg-forest-900 text-white hover:bg-forest-600 border border-forest-900',
+  outline: 'border border-ink/20 text-ink hover:border-ink bg-transparent',
+  ghost: 'text-ink hover:bg-ink/5 border border-transparent',
+  light: 'bg-white/90 text-ink hover:bg-white border border-transparent',
+  'outline-light': 'border border-white/55 text-white hover:bg-white/10 hover:border-white bg-transparent',
 }
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'px-6 py-2.5 text-sm',
-  md: 'px-8 py-3 text-base',
-  lg: 'px-10 py-4 text-base',
+  sm: 'h-11 px-5 text-sm',
+  md: 'h-[50px] px-6 text-[15px]',
+  lg: 'h-[54px] px-7 text-base',
 }
 
 export default function Button({
@@ -43,7 +45,7 @@ export default function Button({
   children,
   ...props
 }: ButtonProps) {
-  const baseStyles = 'inline-flex items-center justify-center rounded-lg font-semibold uppercase tracking-wider transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-terra-500 focus:ring-offset-2'
+  const baseStyles = 'inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-all duration-300 motion-safe:hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-terra-500 focus-visible:ring-offset-2'
   const combinedStyles = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`
 
   if ('href' in props && props.href) {

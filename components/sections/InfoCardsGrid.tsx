@@ -1,67 +1,113 @@
 'use client'
 
+import { useState } from 'react'
+import Image from 'next/image'
 import AnimatedSection from '@/components/ui/AnimatedSection'
+import Button from '@/components/ui/Button'
 import LineIcon from '@/components/ui/LineIcon'
 
 interface InfoCard {
   title: string
   description: string
-  icon?: string
+  image?: string
 }
 
 interface InfoCardsGridProps {
   title: string
   subtitle?: string
   cards: InfoCard[]
-  columns?: 2 | 3 | 4
-  background?: 'white' | 'sand'
 }
 
-export default function InfoCardsGrid({
-  title,
-  subtitle,
-  cards,
-  columns = 4,
-  background = 'sand',
-}: InfoCardsGridProps) {
-  const gridCols = {
-    2: 'md:grid-cols-2 max-w-5xl mx-auto',
-    3: 'md:grid-cols-3',
-    4: 'md:grid-cols-2 lg:grid-cols-4',
-  }
-
-  const bgColor = background === 'sand' ? 'bg-sand-100' : 'bg-white'
+// "What We Offer": numbered accordion, one item open at a time
+export default function InfoCardsGrid({ title, subtitle, cards }: InfoCardsGridProps) {
+  const [open, setOpen] = useState(0)
 
   return (
-    <section className={`section-padding ${bgColor}`}>
-      <div className="container-custom">
-        <AnimatedSection className="text-center mb-16">
-          <h2 className="section-title">{title}</h2>
-          {subtitle && <p className="section-subtitle">{subtitle}</p>}
+    <section className="bg-sand-100 pt-24 lg:pt-28">
+      <div className="max-w-[1376px] mx-auto px-5 lg:px-8">
+        <AnimatedSection className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 lg:mb-16">
+          <div>
+            <span className="eyebrow">Our program</span>
+            <h2 className="section-title !mb-0">{title}</h2>
+          </div>
+          {subtitle && <p className="text-[17px] leading-relaxed max-w-[420px]">{subtitle}</p>}
         </AnimatedSection>
+      </div>
 
-        <div className={`grid ${gridCols[columns]} gap-8`}>
-          {cards.map((card, index) => (
-            <AnimatedSection key={card.title} delay={index * 0.08} className="h-full">
-              <div className="group h-full flex flex-col bg-white p-8 rounded-xl border border-sand-200/70 hover:border-terra-500/40 hover:shadow-lg motion-safe:hover:-translate-y-1 transition-all duration-300 ease-out">
-                {card.icon ? (
-                  <div className="w-12 h-12 mb-6 rounded-lg bg-terra-500/10 text-terra-700 flex items-center justify-center">
-                    <LineIcon name={card.icon} />
+      <div className="max-w-[1376px] mx-auto lg:px-8">
+        <div className="bg-white rounded-t-card overflow-hidden">
+          {cards.map((card, i) => {
+            const isOpen = open === i
+            return (
+              <div
+                key={card.title}
+                className={`border-t first:border-t-0 transition-colors duration-300 ${
+                  isOpen ? 'bg-terra-700 border-transparent' : 'border-ink/10'
+                }`}
+              >
+                <button
+                  type="button"
+                  id={`offer-btn-${i}`}
+                  aria-expanded={isOpen}
+                  aria-controls={`offer-panel-${i}`}
+                  onClick={() => setOpen(isOpen ? -1 : i)}
+                  className="group w-full flex items-center gap-4 lg:gap-5 px-5 lg:px-8 py-5 lg:py-7 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-terra-400"
+                >
+                  <span
+                    className={`w-[42px] h-[42px] lg:w-[52px] lg:h-[52px] flex-none rounded-full grid place-items-center font-heading font-medium text-[15px] text-ink ${
+                      isOpen ? 'bg-white' : 'bg-sand-100'
+                    }`}
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span
+                    className={`flex-1 font-heading text-[22px] lg:text-[32px] leading-[1.1] tracking-[-0.03em] ${
+                      isOpen ? 'text-white' : 'text-ink'
+                    }`}
+                  >
+                    {card.title}
+                  </span>
+                  <span
+                    className={`w-[42px] h-[42px] lg:w-[52px] lg:h-[52px] flex-none rounded-full grid place-items-center text-ink transition-transform duration-300 ${
+                      isOpen ? 'bg-white' : 'bg-sand-100 motion-safe:group-hover:rotate-90'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <LineIcon name={isOpen ? 'minus' : 'plus'} className="w-5 h-5" />
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <div
+                    id={`offer-panel-${i}`}
+                    role="region"
+                    aria-labelledby={`offer-btn-${i}`}
+                    className="px-5 lg:px-8 pb-8 lg:pb-9 grid md:grid-cols-[1.05fr_1fr] gap-6 lg:gap-14"
+                  >
+                    {card.image && (
+                      <div className="relative aspect-[16/10] rounded-xl overflow-hidden">
+                        <Image
+                          src={card.image}
+                          alt=""
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <div className="flex flex-col pt-1">
+                      <p className="text-[17px] text-white leading-relaxed max-w-[480px]">{card.description}</p>
+                      <div className="mt-8 md:mt-auto">
+                        <Button href="/for-referrers" variant="light">
+                          Refer a Client
+                        </Button>
+                      </div>
+                    </div>
                   </div>
-                ) : (
-                  /* Accent line */
-                  <div className="w-12 h-1 bg-terra-500 mb-6 group-hover:w-16 transition-all duration-300" />
                 )}
-
-                <h3 className="font-heading text-lg font-semibold text-forest-900 mb-3">
-                  {card.title}
-                </h3>
-                <p className="text-olive-700 leading-relaxed text-sm">
-                  {card.description}
-                </p>
               </div>
-            </AnimatedSection>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

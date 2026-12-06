@@ -7,6 +7,9 @@ import LocationCards from '@/components/sections/LocationCards'
 import FAQAccordion from '@/components/sections/FAQAccordion'
 import CalloutBanner from '@/components/sections/CalloutBanner'
 import WhoWeHelpTabs from '@/components/sections/WhoWeHelpTabs'
+import AboutStatement from '@/components/sections/AboutStatement'
+import WhyTrust from '@/components/sections/WhyTrust'
+import BenefitsMarquee from '@/components/sections/BenefitsMarquee'
 import { WHAT_WE_OFFER, FAQS } from '@/lib/constants'
 
 export const metadata: Metadata = {
@@ -36,14 +39,12 @@ export default function HomePage() {
 
       <HeroSection />
 
-      <ProcessSteps />
+      <AboutStatement />
 
       <InfoCardsGrid
         title="What We Offer"
         subtitle="Our sober living homes provide everything residents need to build a strong foundation in recovery."
         cards={WHAT_WE_OFFER}
-        columns={2}
-        background="sand"
       />
 
       <LocationCards
@@ -51,9 +52,13 @@ export default function HomePage() {
         subtitle="Safe, structured sober living homes throughout Tampa Bay."
       />
 
+      <ProcessSteps />
+
+      <WhyTrust />
+
       <WhoWeHelpTabs />
 
-      <TrustBand />
+      <TrustBand title="Tampa Bay recovery housing, by the numbers" />
 
       <FAQAccordion />
 
@@ -65,6 +70,8 @@ export default function HomePage() {
         secondaryCtaText="Call Us"
         secondaryCtaHref="tel:+17272027307"
       />
+
+      <BenefitsMarquee />
     </>
   )
 }

@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <section className="page-hero">
       <div className="container-custom">
         <AnimatedSection className="max-w-3xl mx-auto">
-          <h1 className="font-heading text-4xl font-bold text-forest-900 mb-8">
+          <h1 className="font-heading text-4xl font-normal tracking-[-0.035em] text-ink mb-8">
             Privacy Policy
           </h1>
 
@@ -28,7 +28,7 @@ export default function PrivacyPage() {
               information when you visit our website or use our services.
             </p>
 
-            <h2 className="font-heading text-2xl font-semibold text-forest-900 mt-8 mb-4">
+            <h2 className="font-heading text-2xl font-normal tracking-[-0.035em] text-ink mt-8 mb-4">
               Information We Collect
             </h2>
             <p className="text-olive-700 mb-4">
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
               </li>
             </ul>
 
-            <h2 className="font-heading text-2xl font-semibold text-forest-900 mt-8 mb-4">
+            <h2 className="font-heading text-2xl font-normal tracking-[-0.035em] text-ink mt-8 mb-4">
               Use of Your Information
             </h2>
             <p className="text-olive-700 mb-4">
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
               <li>Comply with legal obligations</li>
             </ul>
 
-            <h2 className="font-heading text-2xl font-semibold text-forest-900 mt-8 mb-4">
+            <h2 className="font-heading text-2xl font-normal tracking-[-0.035em] text-ink mt-8 mb-4">
               Disclosure of Your Information
             </h2>
             <p className="text-olive-700 mb-6">
@@ -83,7 +83,7 @@ export default function PrivacyPage() {
               </li>
             </ul>
 
-            <h2 className="font-heading text-2xl font-semibold text-forest-900 mt-8 mb-4">
+            <h2 className="font-heading text-2xl font-normal tracking-[-0.035em] text-ink mt-8 mb-4">
               Security of Your Information
             </h2>
             <p className="text-olive-700 mb-6">
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
               guarantee the security of your data.
             </p>
 
-            <h2 className="font-heading text-2xl font-semibold text-forest-900 mt-8 mb-4">
+            <h2 className="font-heading text-2xl font-normal tracking-[-0.035em] text-ink mt-8 mb-4">
               HIPAA Compliance
             </h2>
             <p className="text-olive-700 mb-6">
@@ -103,7 +103,7 @@ export default function PrivacyPage() {
               only disclose information as permitted or required by law.
             </p>
 
-            <h2 className="font-heading text-2xl font-semibold text-forest-900 mt-8 mb-4">
+            <h2 className="font-heading text-2xl font-normal tracking-[-0.035em] text-ink mt-8 mb-4">
               Your Rights
             </h2>
             <p className="text-olive-700 mb-6">
@@ -112,7 +112,7 @@ export default function PrivacyPage() {
               exercise these rights, please contact us using the information below.
             </p>
 
-            <h2 className="font-heading text-2xl font-semibold text-forest-900 mt-8 mb-4">
+            <h2 className="font-heading text-2xl font-normal tracking-[-0.035em] text-ink mt-8 mb-4">
               Contact Us
             </h2>
             <p className="text-olive-700 mb-6">

@@ -41,10 +41,10 @@ export default function ForReferrersPage() {
   return (
     <>
       {/* Hero */}
-      <section className="page-hero bg-gradient-to-b from-sand-100 to-white">
+      <section className="page-hero bg-gradient-to-b from-sand-100 to-cream">
         <div className="container-custom">
           <AnimatedSection className="max-w-3xl mx-auto text-center mb-12">
-            <h1 className="font-heading text-4xl sm:text-5xl font-bold text-forest-900 mb-6">
+            <h1 className="font-heading text-4xl sm:text-5xl font-normal tracking-[-0.035em] text-ink mb-6">
               Easy Referrals, Fast Placement
             </h1>
             <p className="text-lg text-olive-700">
@@ -56,7 +56,7 @@ export default function ForReferrersPage() {
           {/* Referral Form */}
           <AnimatedSection delay={0.1}>
             <Card className="max-w-2xl mx-auto">
-              <h2 className="font-heading text-2xl font-bold text-forest-900 mb-6 text-center">
+              <h2 className="font-heading text-2xl font-normal tracking-[-0.035em] text-ink mb-6 text-center">
                 Submit a Referral
               </h2>
               <ReferralFastTrackWizard />
@@ -69,7 +69,7 @@ export default function ForReferrersPage() {
       <section className="py-16 lg:py-24 bg-white">
         <div className="container-custom">
           <AnimatedSection className="text-center mb-12">
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-forest-900 mb-4">
+            <h2 className="font-heading text-3xl sm:text-4xl font-normal tracking-[-0.035em] text-ink mb-4">
               Why Refer to Us?
             </h2>
             <p className="text-lg text-olive-700 max-w-2xl mx-auto">
@@ -95,7 +95,7 @@ export default function ForReferrersPage() {
         <div className="container-custom">
           <div className="max-w-3xl mx-auto">
             <AnimatedSection className="text-center mb-12">
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-forest-900 mb-4">
+              <h2 className="font-heading text-3xl sm:text-4xl font-normal tracking-[-0.035em] text-ink mb-4">
                 What We Need From You
               </h2>
               <p className="text-lg text-olive-700">

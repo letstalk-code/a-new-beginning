@@ -15,10 +15,10 @@ export default function LocationsPage() {
   return (
     <>
       {/* Hero */}
-      <section className="page-hero bg-gradient-to-b from-sand-100 to-white">
+      <section className="page-hero bg-gradient-to-b from-sand-100 to-cream">
         <div className="container-custom">
           <AnimatedSection className="max-w-3xl mx-auto text-center">
-            <h1 className="font-heading text-4xl sm:text-5xl font-bold text-forest-900 mb-6">
+            <h1 className="font-heading text-4xl sm:text-5xl font-normal tracking-[-0.035em] text-ink mb-6">
               Our Tampa Bay Locations
             </h1>
             <p className="text-lg text-olive-700">
@@ -40,7 +40,7 @@ export default function LocationsPage() {
       <section className="py-16 lg:py-24 bg-white">
         <div className="container-custom">
           <AnimatedSection className="text-center mb-8">
-            <h2 className="font-heading text-3xl font-bold text-forest-900 mb-4">
+            <h2 className="font-heading text-3xl font-normal tracking-[-0.035em] text-ink mb-4">
               Service Area
             </h2>
             <p className="text-olive-700 max-w-2xl mx-auto">

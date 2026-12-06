@@ -78,21 +78,25 @@ export const PROCESS_STEPS = [
 export const WHAT_WE_OFFER = [
   {
     title: 'Structured Environment',
+    image: '/home-living-room.jpg',
     icon: 'calendar',
     description: 'Daily schedules, house meetings, and accountability measures that support lasting recovery.',
   },
   {
     title: 'Recovery Support',
+    image: '/home-kitchen.jpg',
     icon: 'users',
     description: 'Daily meetings, connection to local AA/NA, and referrals to trusted IOP/PHP partners when residents need clinical care.',
   },
   {
     title: 'Life Skills Development',
+    image: '/home-bedroom.jpg',
     icon: 'briefcase',
     description: 'Employment assistance, financial literacy workshops, and independent living preparation.',
   },
   {
     title: 'Safe Community',
+    image: '/home-tampa.jpg',
     icon: 'shield',
     description: 'Drug-free living with regular testing, house managers on-site, and 24/7 support available.',
   },

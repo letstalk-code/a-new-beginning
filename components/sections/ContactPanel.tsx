@@ -16,7 +16,7 @@ export default function ContactPanel({
     <section className="py-16 lg:py-24 bg-white">
       <div className="container-custom">
         <AnimatedSection className="text-center mb-12">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-forest-900 mb-4">
+          <h2 className="font-heading text-3xl sm:text-4xl font-normal tracking-[-0.035em] text-ink mb-4">
             {title}
           </h2>
           <p className="text-lg text-olive-700 max-w-2xl mx-auto">
@@ -40,7 +40,7 @@ export default function ContactPanel({
                   />
                 </svg>
               </div>
-              <h3 className="font-heading font-semibold text-forest-900 mb-1">Call Us</h3>
+              <h3 className="font-heading font-medium text-ink mb-1">Call Us</h3>
               <p className="text-terra-700 font-medium">{PHONE_NUMBER}</p>
             </a>
           </AnimatedSection>
@@ -60,7 +60,7 @@ export default function ContactPanel({
                   />
                 </svg>
               </div>
-              <h3 className="font-heading font-semibold text-forest-900 mb-1">Text Us</h3>
+              <h3 className="font-heading font-medium text-ink mb-1">Text Us</h3>
               <p className="text-terra-700 font-medium">{PHONE_NUMBER}</p>
             </a>
           </AnimatedSection>
@@ -80,7 +80,7 @@ export default function ContactPanel({
                   />
                 </svg>
               </div>
-              <h3 className="font-heading font-semibold text-forest-900 mb-1">Email Us</h3>
+              <h3 className="font-heading font-medium text-ink mb-1">Email Us</h3>
               <p className="text-terra-700 font-medium text-sm">{EMAIL}</p>
             </a>
           </AnimatedSection>

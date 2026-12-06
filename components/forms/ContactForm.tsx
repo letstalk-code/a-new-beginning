@@ -107,7 +107,7 @@ export default function ContactForm() {
           id="name"
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-          className={`w-full px-4 py-3 rounded-lg border ${
+          className={`w-full px-4 py-3 rounded-[10px] bg-cream focus:bg-white transition-colors border ${
             errors.name ? 'border-red-500' : 'border-sand-200'
           } focus:outline-none focus:ring-2 focus:ring-terra-500 focus:border-transparent`}
           placeholder="Your name"
@@ -124,7 +124,7 @@ export default function ContactForm() {
           id="phone"
           value={formData.phone}
           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-          className={`w-full px-4 py-3 rounded-lg border ${
+          className={`w-full px-4 py-3 rounded-[10px] bg-cream focus:bg-white transition-colors border ${
             errors.phone ? 'border-red-500' : 'border-sand-200'
           } focus:outline-none focus:ring-2 focus:ring-terra-500 focus:border-transparent`}
           placeholder="(555) 123-4567"
@@ -141,7 +141,7 @@ export default function ContactForm() {
           id="email"
           value={formData.email}
           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-          className={`w-full px-4 py-3 rounded-lg border ${
+          className={`w-full px-4 py-3 rounded-[10px] bg-cream focus:bg-white transition-colors border ${
             errors.email ? 'border-red-500' : 'border-sand-200'
           } focus:outline-none focus:ring-2 focus:ring-terra-500 focus:border-transparent`}
           placeholder="your@email.com"
@@ -158,7 +158,7 @@ export default function ContactForm() {
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           rows={4}
-          className={`w-full px-4 py-3 rounded-lg border ${
+          className={`w-full px-4 py-3 rounded-[10px] bg-cream focus:bg-white transition-colors border ${
             errors.message ? 'border-red-500' : 'border-sand-200'
           } focus:outline-none focus:ring-2 focus:ring-terra-500 focus:border-transparent resize-none`}
           placeholder="How can we help you?"

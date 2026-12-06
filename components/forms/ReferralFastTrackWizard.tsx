@@ -200,7 +200,7 @@ export default function ReferralFastTrackWizard() {
                         setFormData({ ...formData, referrerType: type.value })
                       }
                       aria-pressed={formData.referrerType === type.value}
-                      className={`relative p-4 rounded-lg border-2 text-left flex items-center gap-3 transition-colors ${
+                      className={`relative p-4 rounded-xl border-2 text-left flex items-center gap-3 transition-colors ${
                         formData.referrerType === type.value
                           ? 'border-terra-500 bg-terra-500/5'
                           : 'border-sand-200 hover:border-terra-500/40'
@@ -241,7 +241,7 @@ export default function ReferralFastTrackWizard() {
                       key={location.slug}
                       type="button"
                       onClick={() => setFormData({ ...formData, city: location.slug })}
-                      className={`p-4 rounded-lg border-2 text-left transition-colors ${
+                      className={`p-4 rounded-xl border-2 text-left transition-colors ${
                         formData.city === location.slug
                           ? 'border-terra-500 bg-terra-500/5'
                           : 'border-sand-200 hover:border-sand-200/80'
@@ -266,7 +266,7 @@ export default function ReferralFastTrackWizard() {
                       key={tf.value}
                       type="button"
                       onClick={() => setFormData({ ...formData, timeframe: tf.value })}
-                      className={`p-4 rounded-lg border-2 text-left transition-colors ${
+                      className={`p-4 rounded-xl border-2 text-left transition-colors ${
                         formData.timeframe === tf.value
                           ? 'border-terra-500 bg-terra-500/5'
                           : 'border-sand-200 hover:border-sand-200/80'
@@ -293,7 +293,7 @@ export default function ReferralFastTrackWizard() {
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                   rows={3}
-                  className="w-full px-4 py-3 rounded-lg border border-sand-200 focus:outline-none focus:ring-2 focus:ring-terra-500 focus:border-transparent resize-none"
+                  className="w-full px-4 py-3 rounded-[10px] bg-cream focus:bg-white transition-colors border border-sand-200 focus:outline-none focus:ring-2 focus:ring-terra-500 focus:border-transparent resize-none"
                   placeholder="Any special circumstances or needs..."
                 />
               </div>
@@ -320,7 +320,7 @@ export default function ReferralFastTrackWizard() {
                   id="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className={`w-full px-4 py-3 rounded-lg border ${
+                  className={`w-full px-4 py-3 rounded-[10px] bg-cream focus:bg-white transition-colors border ${
                     errors.name ? 'border-red-500' : 'border-sand-200'
                   } focus:outline-none focus:ring-2 focus:ring-terra-500 focus:border-transparent`}
                   placeholder="Jane Smith"
@@ -344,7 +344,7 @@ export default function ReferralFastTrackWizard() {
                   onChange={(e) =>
                     setFormData({ ...formData, organization: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-lg border border-sand-200 focus:outline-none focus:ring-2 focus:ring-terra-500 focus:border-transparent"
+                  className="w-full px-4 py-3 rounded-[10px] bg-cream focus:bg-white transition-colors border border-sand-200 focus:outline-none focus:ring-2 focus:ring-terra-500 focus:border-transparent"
                   placeholder="Tampa Recovery Center"
                 />
               </div>
@@ -361,7 +361,7 @@ export default function ReferralFastTrackWizard() {
                   id="phone"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className={`w-full px-4 py-3 rounded-lg border ${
+                  className={`w-full px-4 py-3 rounded-[10px] bg-cream focus:bg-white transition-colors border ${
                     errors.phone ? 'border-red-500' : 'border-sand-200'
                   } focus:outline-none focus:ring-2 focus:ring-terra-500 focus:border-transparent`}
                   placeholder="(555) 123-4567"
@@ -383,7 +383,7 @@ export default function ReferralFastTrackWizard() {
                   id="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className={`w-full px-4 py-3 rounded-lg border ${
+                  className={`w-full px-4 py-3 rounded-[10px] bg-cream focus:bg-white transition-colors border ${
                     errors.email ? 'border-red-500' : 'border-sand-200'
                   } focus:outline-none focus:ring-2 focus:ring-terra-500 focus:border-transparent`}
                   placeholder="jane@example.com"
@@ -393,7 +393,7 @@ export default function ReferralFastTrackWizard() {
                 )}
               </div>
 
-              <div className="bg-sand-100 rounded-lg p-4">
+              <div className="bg-sand-100 rounded-xl p-4">
                 <p className="text-sm text-olive-700">
                   By submitting this form, you agree to be contacted regarding sober
                   living placement services.

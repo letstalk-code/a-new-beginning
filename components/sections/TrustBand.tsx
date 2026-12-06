@@ -29,27 +29,27 @@ export default function TrustBand({
   title?: string
 }) {
   return (
-    <section className="section-padding bg-forest-900">
-      <div className="container-custom">
-        <AnimatedSection className="text-center mb-16">
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
-            {title}
-          </h2>
+    <section className="bg-forest-900 text-white/75 py-24 lg:py-28">
+      <div className="max-w-[1376px] mx-auto px-5 lg:px-8">
+        <AnimatedSection className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div>
+            <span className="eyebrow eyebrow-dark">By the numbers</span>
+            <h2 className="section-title !text-white !mb-0 max-w-[640px]">{title}</h2>
+          </div>
+          <p className="max-w-[380px] leading-relaxed">
+            A Florida non-profit offering structured recovery housing across Tampa Bay.
+          </p>
         </AnimatedSection>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12 lg:mt-16">
           {TRUST_FACTS.map((fact, index) => (
-            <AnimatedSection key={fact.label} delay={index * 0.1}>
-              <div className="text-center">
-                <p className="font-heading text-4xl lg:text-5xl font-bold text-sand-200 mb-2">
+            <AnimatedSection key={fact.label} delay={index * 0.1} className="h-full">
+              <div className="h-full bg-forest-800 hover:bg-forest-600 transition-colors border border-white/[0.07] rounded-card p-7 min-h-[240px] lg:min-h-[280px] flex flex-col">
+                <p className="font-heading font-light text-[44px] lg:text-[54px] leading-none tracking-[-0.055em] text-white whitespace-nowrap">
                   {fact.stat}
                 </p>
-                <p className="text-white font-semibold uppercase tracking-wide text-sm mb-3">
-                  {fact.label}
-                </p>
-                <p className="text-white/70 text-sm leading-relaxed max-w-xs mx-auto">
-                  {fact.description}
-                </p>
+                <p className="mt-3 font-semibold text-terra-400 text-sm tracking-[0.04em] uppercase">{fact.label}</p>
+                <p className="mt-auto pt-6 text-[14.5px] leading-relaxed">{fact.description}</p>
               </div>
             </AnimatedSection>
           ))}

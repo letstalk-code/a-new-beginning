@@ -8,7 +8,7 @@ export default function Card({ children, className = '', hover = false }: CardPr
   return (
     <div
       className={`
-        bg-white rounded-xl shadow-sm p-6
+        bg-white rounded-card p-6
         ${hover ? 'hover:shadow-md motion-safe:hover:-translate-y-1 transition-all duration-300 ease-out' : ''}
         ${className}
       `}
@@ -38,7 +38,7 @@ interface CardTitleProps {
 
 export function CardTitle({ children, className = '' }: CardTitleProps) {
   return (
-    <h3 className={`font-heading font-semibold text-lg text-forest-900 ${className}`}>
+    <h3 className={`font-heading font-medium text-lg text-ink ${className}`}>
       {children}
     </h3>
   )
